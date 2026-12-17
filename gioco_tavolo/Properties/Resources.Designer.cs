@@ -163,6 +163,16 @@ namespace gioco_tavolo.Properties {
         /// <summary>
         ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap snake_and_ladders {
+            get {
+                object obj = ResourceManager.GetObject("snake-and-ladders", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap testMap {
             get {
                 object obj = ResourceManager.GetObject("testMap", resourceCulture);
