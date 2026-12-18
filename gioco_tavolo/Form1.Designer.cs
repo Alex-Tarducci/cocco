@@ -49,7 +49,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(688, 406);
+            this.label1.Location = new System.Drawing.Point(702, 354);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(90, 16);
             this.label1.TabIndex = 0;
@@ -59,7 +59,7 @@
             // 
             this.button1.BackColor = System.Drawing.Color.Red;
             this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.Location = new System.Drawing.Point(691, 333);
+            this.button1.Location = new System.Drawing.Point(716, 303);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(75, 48);
             this.button1.TabIndex = 2;
@@ -113,9 +113,9 @@
             // pct_tabellone
             // 
             this.pct_tabellone.Image = global::gioco_tavolo.Properties.Resources.snake_and_ladders;
-            this.pct_tabellone.Location = new System.Drawing.Point(74, -1);
+            this.pct_tabellone.Location = new System.Drawing.Point(54, -1);
             this.pct_tabellone.Name = "pct_tabellone";
-            this.pct_tabellone.Size = new System.Drawing.Size(595, 439);
+            this.pct_tabellone.Size = new System.Drawing.Size(642, 439);
             this.pct_tabellone.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pct_tabellone.TabIndex = 14;
             this.pct_tabellone.TabStop = false;
@@ -124,7 +124,7 @@
             // 
             this.pct_pedina1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.pct_pedina1.Image = global::gioco_tavolo.Properties.Resources.playerBlue;
-            this.pct_pedina1.Location = new System.Drawing.Point(32, 395);
+            this.pct_pedina1.Location = new System.Drawing.Point(84, 395);
             this.pct_pedina1.Name = "pct_pedina1";
             this.pct_pedina1.Size = new System.Drawing.Size(36, 31);
             this.pct_pedina1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -134,7 +134,7 @@
             // pct_pedina2
             // 
             this.pct_pedina2.Image = global::gioco_tavolo.Properties.Resources.playerGreen;
-            this.pct_pedina2.Location = new System.Drawing.Point(619, 395);
+            this.pct_pedina2.Location = new System.Drawing.Point(645, 395);
             this.pct_pedina2.Name = "pct_pedina2";
             this.pct_pedina2.Size = new System.Drawing.Size(39, 31);
             this.pct_pedina2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -144,9 +144,9 @@
             // pictureBox1
             // 
             this.pictureBox1.Image = global::gioco_tavolo.Properties.Resources.dice6;
-            this.pictureBox1.Location = new System.Drawing.Point(675, 230);
+            this.pictureBox1.Location = new System.Drawing.Point(716, 230);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(113, 97);
+            this.pictureBox1.Size = new System.Drawing.Size(72, 67);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 3;
             this.pictureBox1.TabStop = false;

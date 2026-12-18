@@ -12,101 +12,133 @@ namespace gioco_tavolo
 {
     public partial class Form1 : Form
     {
-        int giocatoreCorrente;
-        private bool turnoG1 = true;     
-        private bool versoDestra = true;
+        private bool turnoG1 = true;
+
+
+        private bool g1VersoDestra = true;
+        private bool g2VersoDestra = true;
 
         public Form1()
         {
             InitializeComponent();
         }
 
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            pct_pedina1.Location = new Point(22, 395);
+            pct_pedina2.Location = new Point(22, 395);
+        }
+
         private void button1_Click(object sender, EventArgs e)
         {
+
             int tiro = new Random().Next(1, 7);
             label1.Text = tiro.ToString();
 
 
             switch (tiro)
             {
-                case 1:
-                    pictureBox1.Image = Properties.Resources.dice1;
-                    break;
-                case 2:
-                    pictureBox1.Image = Properties.Resources.dice2;
-                    break;
-                case 3:
-                    pictureBox1.Image = Properties.Resources.dice3;
-                    break;
-                case 4:
-                    pictureBox1.Image = Properties.Resources.dice4;
-                    break;
-                case 5:
-                    pictureBox1.Image = Properties.Resources.dice5;
-                    break;
-                case 6:
-                    pictureBox1.Image = Properties.Resources.dice6;
-                    break;
+                case 1: pictureBox1.Image = Properties.Resources.dice1; break;
+                case 2: pictureBox1.Image = Properties.Resources.dice2; break;
+                case 3: pictureBox1.Image = Properties.Resources.dice3; break;
+                case 4: pictureBox1.Image = Properties.Resources.dice4; break;
+                case 5: pictureBox1.Image = Properties.Resources.dice5; break;
+                case 6: pictureBox1.Image = Properties.Resources.dice6; break;
             }
+
             for (int i = 0; i < tiro; i++)
             {
-                // Sposta la pedina verso destra di 30 pixel a ogni saltello
-                pct_pedina1.Left += 30;
-
-                // Se la pedina arriva in fondo al tabellone, la riporta all'inizio (a sinistra)
-                if (pct_pedina1.Left > pct_pedina1.Width - 50)
+                if (turnoG1)
                 {
-                    pct_pedina1.Left = 10;
+                    // =================== MUOVE LA PEDINA 1 ===================
+                    if (g1VersoDestra)
+                    {
+                        if (pct_pedina1.Left + 54 >= 645)
+                        {
+                            // 1. Arriva dritto sul bordo destro
+                            pct_pedina1.Left = 645;
+                            pct_pedina1.Refresh();
+                            Application.DoEvents();
+                            System.Threading.Thread.Sleep(100);
+
+                            // 2. Salta in verticale dritta verso l'alto
+                            pct_pedina1.Top -= 40;
+                            g1VersoDestra = false; // Inverte la marcia
+                        }
+                        else
+                        {
+                            pct_pedina1.Left += 54;
+                        }
+                    }
+                    else
+                    {
+                        if (pct_pedina1.Left - 54 <= 32)
+                        {
+                            // 1. Arriva dritto sul bordo sinistro
+                            pct_pedina1.Left = 32;
+                            pct_pedina1.Refresh();
+                            Application.DoEvents();
+                            System.Threading.Thread.Sleep(100);
+
+                            // 2. Salta in verticale dritta verso l'alto
+                            pct_pedina1.Top -= 40;
+                            g1VersoDestra = true; // Inverte la marcia
+                        }
+                        else
+                        {
+                            pct_pedina1.Left -= 54;
+                        }
+                    }
+
+                    pct_pedina1.Refresh();
+                }
+                else
+                {
+                    // =================== MUOVE LA PEDINA 2 ===================
+                    if (g2VersoDestra)
+                    {
+                        if (pct_pedina2.Left + 54 >= 645)
+                        {
+                            pct_pedina2.Left = 645;
+                            pct_pedina2.Refresh();
+                            Application.DoEvents();
+                            System.Threading.Thread.Sleep(100);
+
+                            pct_pedina2.Top -= 40;
+                            g2VersoDestra = false;
+                        }
+                        else
+                        {
+                            pct_pedina2.Left += 54;
+                        }
+                    }
+                    else
+                    {
+                        if (pct_pedina2.Left - 54 <= 32)
+                        {
+                            pct_pedina2.Left = 32;
+                            pct_pedina2.Refresh();
+                            Application.DoEvents();
+                            System.Threading.Thread.Sleep(100);
+
+                            pct_pedina2.Top -= 40;
+                            g2VersoDestra = true;
+                        }
+                        else
+                        {
+                            pct_pedina2.Left -= 54;
+                        }
+                    }
+
+                    pct_pedina2.Refresh();
                 }
 
-                // Aggiorna la grafica in tempo reale per vedere i saltelli
-                pct_pedina1.Refresh();
                 Application.DoEvents();
                 System.Threading.Thread.Sleep(200);
             }
-        }
-        
 
-        private void button2_Click(object sender, EventArgs e)
-        {
-            int tiro = new Random().Next(1, 7);
-            
-            for (int i = 0; i < tiro; i++)
-            {
-                pct_pedina1.Left += 58;
-
-                
-               
-
-                pct_pedina1.Refresh();
-                Application.DoEvents();
-                System.Threading.Thread.Sleep(200);
-            }
-        }
-
-        private void button3_Click(object sender, EventArgs e)
-        {
-            int tiro = new Random().Next(1, 7);
-
-            for (int i = 0; i < tiro; i++)
-            {
-                pct_pedina2.Left += 58;
-
-                
-
-                pct_pedina2.Refresh();
-                Application.DoEvents();
-                System.Threading.Thread.Sleep(200);
-            }
-        }
-
-        private void Form1_Load(object sender, EventArgs e)
-        {
-            pct_pedina1.Location = new Point(32, 395);
-
-            
-            pct_pedina2.Location = new Point(32, 395);
+            // 4. Inverte il turno per il prossimo lancio
+            turnoG1 = !turnoG1;
         }
     }
-    
 }
